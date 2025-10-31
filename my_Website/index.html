@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio von Andreas - Embedded Software Engineer mit Expertise in C/C++, Mikrocontroller und Echtzeitsystemen">
+    <meta name="keywords" content="Embedded Software, C/C++, Mikrocontroller, RTOS, Firmware, IoT">
+    <meta name="author" content="Andreas">
+    <title>Andreas - Embedded Software Engineer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/widgets.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Widgets -->
+    <!-- Stock Widget (top right) -->
+    <div class="widget" id="stock-widget">
+        <!-- Stock widget content loaded by JavaScript -->
+    </div>
+
+    <!-- Weather Widget (top left) -->
+    <div class="widget" id="weather-widget">
+        <!-- Weather widget content loaded by JavaScript -->
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Andreas - Embedded Software</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Über mich</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projekte</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+                <li><button class="theme-toggle" aria-label="Theme umschalten"></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>Hallo, ich bin Andreas</h2>
+        <p>Embedded Software Engineer</p>
+        <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem;">
+            Spezialisiert auf hardwarenahe Programmierung, Echtzeitsysteme und Firmware-Entwicklung
+        </p>
+        <a href="#contact" class="btn">Kontaktiere mich</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>Über mich</h2>
+            <div class="about-content">
+                <div class="about-image">👨‍💻</div>
+                <div class="about-text">
+                    <p>
+                        Ich bin ein erfahrener Embedded Software Engineer mit umfassender Expertise
+                        in der Entwicklung eingebetteter Systeme und hardwarenaher Programmierung.
+                    </p>
+                    <p>
+                        Meine Kernkompetenzen umfassen die Entwicklung von Firmware für Mikrocontroller,
+                        Echtzeitsysteme und die Optimierung von ressourcenbeschränkten Anwendungen.
+                        Ich arbeite täglich mit C/C++ und verschiedenen Embedded-Plattformen.
+                    </p>
+                    <p>
+                        Meine Leidenschaft gilt der Schnittstelle zwischen Hardware und Software,
+                        wo Effizienz und Präzision entscheidend sind.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2>Meine Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⚙️</div>
+                    <h3>C/C++</h3>
+                    <p>Embedded C, C++11/14/17, Bare-Metal Programming</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 95%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔌</div>
+                    <h3>Mikrocontroller</h3>
+                    <p>ARM Cortex-M, STM32, AVR, ESP32, RISC-V</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">⏱️</div>
+                    <h3>RTOS & Echtzeitprogrammierung</h3>
+                    <p>FreeRTOS, Zephyr, Task Scheduling, Interrupts</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 88%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">📡</div>
+                    <h3>Kommunikationsprotokolle</h3>
+                    <p>I2C, SPI, UART, CAN, Modbus, MQTT</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 92%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
+                    <h3>Debugging & Tools</h3>
+                    <p>JTAG, GDB, Logic Analyzer, Oscilloscope</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐧</div>
+                    <h3>Embedded Linux</h3>
+                    <p>Yocto, Buildroot, Device Drivers, Kernel</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Meine Projekte</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🏭</div>
+                    <div class="project-info">
+                        <h3>Industrielle IoT-Sensorplattform</h3>
+                        <p>
+                            Entwicklung eines Echtzeit-Datenerfassungssystems für industrielle Sensoren
+                            mit CAN-Bus Integration und lokaler Datenverarbeitung.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">STM32</span>
+                            <span class="tag">FreeRTOS</span>
+                            <span class="tag">CAN</span>
+                            <span class="tag">MQTT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">🚗</div>
+                    <div class="project-info">
+                        <h3>Automotive ECU Firmware</h3>
+                        <p>
+                            Firmware-Entwicklung für automotive Steuergeräte mit AUTOSAR-Konformität,
+                            inklusive Bootloader und OTA-Update-Funktionalität.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">C/C++</span>
+                            <span class="tag">AUTOSAR</span>
+                            <span class="tag">CAN-FD</span>
+                            <span class="tag">Bootloader</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">⚡</div>
+                    <div class="project-info">
+                        <h3>Energiemanagement-Controller</h3>
+                        <p>
+                            Low-Power Mikrocontroller-System zur intelligenten Steuerung von Energieflüssen
+                            mit Modbus-RTU Integration.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">ARM Cortex-M</span>
+                            <span class="tag">Modbus</span>
+                            <span class="tag">Low-Power</span>
+                            <span class="tag">ADC/DAC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Kontaktiere mich</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-Mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Nachricht</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Nachricht senden</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Andreas. Alle Rechte vorbehalten.</p>
+            <div class="social-links">
+                <a href="#" aria-label="E-Mail">📧</a>
+                <a href="#" aria-label="LinkedIn">💼</a>
+                <a href="#" aria-label="GitHub">🐙</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" aria-label="Nach oben scrollen">↑</div>
+
+    <!-- JavaScript -->
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/form-handler.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/weather-widget.js"></script>
+    <script src="js/stock-widget.js"></script>
+</body>
+</html>

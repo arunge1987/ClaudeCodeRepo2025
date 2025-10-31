@@ -1,0 +1,230 @@
+/* Widget Styles */
+
+/* Individual Widget Positioning */
+#stock-widget {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: var(--z-index-fixed);
+    max-width: 220px;
+}
+
+#weather-widget {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    z-index: var(--z-index-fixed);
+    max-width: 220px;
+}
+
+.widget {
+    background: var(--card-bg);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-sm);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+
+/* Stock Widget */
+.stock-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.stock-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.stock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stock-name {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+}
+
+.stock-trend {
+    font-size: var(--font-size-base);
+}
+
+.stock-price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+}
+
+.stock-change {
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-medium);
+}
+
+.stock-change.positive {
+    color: #10b981;
+}
+
+.stock-change.negative {
+    color: #ef4444;
+}
+
+.stock-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: var(--spacing-xs) 0;
+}
+
+.stock-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding-top: var(--spacing-xs);
+    border-top: 1px solid var(--border-color);
+}
+
+.stock-time {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+}
+
+/* Weather Widget */
+.weather-content {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.weather-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.weather-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.weather-location {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    font-weight: var(--font-weight-medium);
+}
+
+.weather-temp {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+}
+
+.weather-description {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.weather-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.65rem;
+    color: var(--text-tertiary);
+    margin-top: 0.25rem;
+}
+
+.weather-details span {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+/* Loading State */
+.widget-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+.loading-spinner {
+    font-size: var(--font-size-lg);
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error State */
+.widget-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.widget-error span:first-child {
+    font-size: var(--font-size-2xl);
+}
+
+/* API Hint */
+.api-hint {
+    font-size: 0.7rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    text-align: center;
+    margin-top: var(--spacing-xs);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    #stock-widget {
+        top: 70px;
+        right: 10px;
+        max-width: 180px;
+    }
+
+    #weather-widget {
+        top: 70px;
+        left: 10px;
+        max-width: 180px;
+    }
+
+    .widget {
+        padding: 0.6rem;
+    }
+
+    .weather-icon {
+        font-size: 2rem;
+    }
+
+    .stock-price,
+    .weather-temp {
+        font-size: var(--font-size-base);
+    }
+}
+
+@media (max-width: 768px) {
+    #stock-widget,
+    #weather-widget {
+        display: none;
+    }
+}
