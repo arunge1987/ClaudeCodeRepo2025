@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop - Andreas Runge Embedded Software Engineer">
+    <title>Shop - Andreas Runge</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/legal.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1><a href="index.html" style="color: inherit; text-decoration: none;">Andreas - Embedded Software</a></h1>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">Über mich</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#experience">Erfahrung</a></li>
+                <li><a href="index.html#projects">Projekte</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="account.html" class="account-link">👤 Mein Konto</a></li>
+                <li><a href="index.html#contact">Kontakt</a></li>
+                <li><button class="theme-toggle" aria-label="Theme umschalten"></button></li>
+                <li>
+                    <button class="cart-button" aria-label="Warenkorb">
+                        🛒 <span class="cart-count">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 100px 20px 60px;">
+        <h2>Shop</h2>
+        <p>Embedded Systems Entwicklungsboards</p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2>Verfügbare Produkte</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608564697071-ddf911d81370?w=800&q=80" alt="Arduino Starter Kit">
+                    </div>
+                    <div class="product-info">
+                        <h3>Arduino Uno R3 Starter Kit</h3>
+                        <p class="product-description">
+                            Komplettes Starter-Kit mit Arduino Uno R3, Breadboard, LEDs, Sensoren und Kabeln.
+                            Perfekt für den Einstieg in die Embedded-Programmierung.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature">✓ ATmega328P</span>
+                            <span class="feature">✓ 14 Digital I/O</span>
+                            <span class="feature">✓ 6 Analog Inputs</span>
+                            <span class="feature">✓ USB Interface</span>
+                        </div>
+                        <div class="product-price">€49,99</div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="decreaseQuantity(1)">-</button>
+                                <input type="number" id="quantity-1" value="1" min="1" max="10" readonly>
+                                <button class="qty-btn" onclick="increaseQuantity(1)">+</button>
+                            </div>
+                            <button class="btn-add-to-cart" onclick="addToCart(1, 'Arduino Uno R3 Starter Kit', 49.99)">
+                                In den Warenkorb
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?w=800&q=80" alt="Raspberry Pi 4">
+                    </div>
+                    <div class="product-info">
+                        <h3>Raspberry Pi 4 Model B (8GB)</h3>
+                        <p class="product-description">
+                            Leistungsstarker Single-Board-Computer mit 8GB RAM. Ideal für IoT-Projekte,
+                            Embedded Linux und komplexe Anwendungen.
+                        </p>
+                        <div class="product-features">
+                            <span class="feature">✓ Quad-Core ARM</span>
+                            <span class="feature">✓ 8GB LPDDR4</span>
+                            <span class="feature">✓ Dual 4K HDMI</span>
+                            <span class="feature">✓ Gigabit Ethernet</span>
+                        </div>
+                        <div class="product-price">€89,99</div>
+                        <div class="product-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="decreaseQuantity(2)">-</button>
+                                <input type="number" id="quantity-2" value="1" min="1" max="10" readonly>
+                                <button class="qty-btn" onclick="increaseQuantity(2)">+</button>
+                            </div>
+                            <button class="btn-add-to-cart" onclick="addToCart(2, 'Raspberry Pi 4 Model B (8GB)', 89.99)">
+                                In den Warenkorb
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>Warenkorb</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Ihr Warenkorb ist leer</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Gesamt:</strong>
+                    <span id="cart-total">€0,00</span>
+                </div>
+                <button class="btn btn-checkout">Zur Kasse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Andreas Runge. Alle Rechte vorbehalten.</p>
+            <div class="footer-links">
+                <a href="impressum.html">Impressum</a>
+                <span class="separator">|</span>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+            <div class="social-links">
+                <a href="mailto:andreas.runge1987@gmail.com" aria-label="E-Mail" title="E-Mail senden">📧</a>
+                <a href="https://www.linkedin.com/in/andreas-runge-96696b20b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn-Profil">💼</a>
+                <a href="https://github.com/arunge1987" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub-Profil">🐙</a>
+                <a href="https://xing.com" target="_blank" rel="noopener noreferrer" aria-label="Xing" title="Xing-Profil">🔗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" aria-label="Nach oben scrollen">↑</div>
+
+    <!-- JavaScript -->
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

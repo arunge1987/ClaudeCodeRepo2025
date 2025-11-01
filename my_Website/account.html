@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mein Konto - Andreas Runge Embedded Software Engineer">
+    <title>Mein Konto - Andreas Runge</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1><a href="index.html" style="color: inherit; text-decoration: none;">Andreas - Embedded Software</a></h1>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">Über mich</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#experience">Erfahrung</a></li>
+                <li><a href="index.html#projects">Projekte</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="account.html" class="active">Mein Konto</a></li>
+                <li><a href="index.html#contact">Kontakt</a></li>
+                <li><button class="theme-toggle" aria-label="Theme umschalten"></button></li>
+                <li>
+                    <button class="cart-button" aria-label="Warenkorb">
+                        🛒 <span class="cart-count">0</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 100px 20px 60px;">
+        <h2>Mein Konto</h2>
+        <p>Anmelden oder neues Konto erstellen</p>
+    </section>
+
+    <!-- Auth Section -->
+    <section id="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div class="auth-card" id="login-card">
+                    <div class="auth-header">
+                        <h2>Anmelden</h2>
+                        <p>Willkommen zurück! Melden Sie sich mit Ihren Zugangsdaten an.</p>
+                    </div>
+                    <form class="auth-form" id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">E-Mail</label>
+                            <input type="email" id="login-email" name="email" required placeholder="ihre.email@beispiel.de">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Passwort</label>
+                            <input type="password" id="login-password" name="password" required placeholder="Ihr Passwort">
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span>Angemeldet bleiben</span>
+                            </label>
+                            <a href="#" class="link-text">Passwort vergessen?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">Anmelden</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Noch kein Konto? <a href="#" class="link-text" onclick="switchToRegister(event)">Jetzt registrieren</a></p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-card hidden" id="register-card">
+                    <div class="auth-header">
+                        <h2>Registrieren</h2>
+                        <p>Erstellen Sie ein neues Konto für Ihre Bestellungen.</p>
+                    </div>
+                    <form class="auth-form" id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Name</label>
+                            <input type="text" id="register-name" name="name" required placeholder="Vor- und Nachname">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">E-Mail</label>
+                            <input type="email" id="register-email" name="email" required placeholder="ihre.email@beispiel.de">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-phone">Telefonnummer</label>
+                            <input type="tel" id="register-phone" name="phone" required placeholder="+49 123 456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-address">Adresse</label>
+                            <textarea id="register-address" name="address" required placeholder="Straße, Hausnummer&#10;PLZ Ort&#10;Land" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Passwort</label>
+                            <input type="password" id="register-password" name="password" required placeholder="Mindestens 8 Zeichen">
+                            <small class="form-hint">Das Passwort muss mindestens 8 Zeichen lang sein</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password-confirm">Passwort bestätigen</label>
+                            <input type="password" id="register-password-confirm" name="password-confirm" required placeholder="Passwort wiederholen">
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="terms" required>
+                                <span>Ich akzeptiere die <a href="#" class="link-text">AGB</a> und <a href="#" class="link-text">Datenschutzerklärung</a></span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-auth">Konto erstellen</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Bereits ein Konto? <a href="#" class="link-text" onclick="switchToLogin(event)">Jetzt anmelden</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>Warenkorb</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Ihr Warenkorb ist leer</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Gesamt:</strong>
+                    <span id="cart-total">€0,00</span>
+                </div>
+                <button class="btn btn-checkout">Zur Kasse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Andreas Runge. Alle Rechte vorbehalten.</p>
+            <div class="footer-links">
+                <a href="impressum.html">Impressum</a>
+                <span class="separator">|</span>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+            <div class="social-links">
+                <a href="mailto:andreas.runge1987@gmail.com" aria-label="E-Mail" title="E-Mail senden">📧</a>
+                <a href="https://www.linkedin.com/in/andreas-runge-96696b20b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn-Profil">💼</a>
+                <a href="https://github.com/arunge1987" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub-Profil">🐙</a>
+                <a href="https://xing.com" target="_blank" rel="noopener noreferrer" aria-label="Xing" title="Xing-Profil">🔗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-top" aria-label="Nach oben scrollen">↑</div>
+
+    <!-- JavaScript -->
+    <script src="js/theme-switcher.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -3,6 +3,18 @@
 class FormHandler {
     constructor() {
         this.form = document.querySelector('.contact-form');
+        this.submitButton = null;
+
+        // EmailJS Configuration
+        // Get your keys from https://www.emailjs.com/
+        this.emailjsConfig = {
+            serviceId: 'YOUR_SERVICE_ID',      // Replace with your EmailJS Service ID
+            templateId: 'YOUR_TEMPLATE_ID',    // Replace with your EmailJS Template ID
+            publicKey: 'YOUR_PUBLIC_KEY'       // Replace with your EmailJS Public Key
+        };
+
+        this.recipientEmail = 'andreas.runge1987@gmail.com';
+
         this.init();
     }
 
@@ -12,10 +24,11 @@ class FormHandler {
             return;
         }
 
+        this.submitButton = this.form.querySelector('button[type="submit"]');
         this.form.addEventListener('submit', (e) => this.handleSubmit(e));
     }
 
-    handleSubmit(event) {
+    async handleSubmit(event) {
         event.preventDefault();
 
         const formData = new FormData(event.target);
@@ -26,17 +39,32 @@ class FormHandler {
             return;
         }
 
-        // Show success message
-        this.showMessage(
-            `Danke für deine Nachricht, ${data.name}!\n\nDeine Nachricht wurde empfangen. Ich werde mich bald bei dir melden.`,
-            'success'
-        );
+        // Show loading state
+        this.setLoadingState(true);
 
-        // Reset form
-        event.target.reset();
+        // Send email
+        const success = await this.sendEmail(data);
 
-        // In production, you would send this data to a server
-        // this.sendToServer(data);
+        // Reset loading state
+        this.setLoadingState(false);
+
+        if (success) {
+            // Show success message
+            this.showMessage(
+                `Danke für deine Nachricht, ${data.name}!\n\nDeine Nachricht wurde erfolgreich versendet. Ich werde mich bald bei dir melden.`,
+                'success'
+            );
+
+            // Reset form
+            event.target.reset();
+        }
+    }
+
+    setLoadingState(isLoading) {
+        if (this.submitButton) {
+            this.submitButton.disabled = isLoading;
+            this.submitButton.textContent = isLoading ? 'Wird gesendet...' : 'Nachricht senden';
+        }
     }
 
     validateForm(data) {
@@ -63,29 +91,57 @@ class FormHandler {
         return emailRegex.test(email);
     }
 
-    showMessage(message, type) {
+    showMessage(message) {
         alert(message);
         // In a more professional setup, you would use a custom modal or toast notification
     }
 
-    async sendToServer(data) {
+    async sendEmail(data) {
+        // Check if EmailJS is loaded
+        if (typeof emailjs === 'undefined') {
+            console.error('EmailJS is not loaded');
+            this.showMessage('E-Mail-Service nicht verfügbar. Bitte verwende andreas.runge1987@gmail.com direkt.', 'error');
+            return false;
+        }
+
+        // Check if configuration is set
+        if (this.emailjsConfig.serviceId === 'YOUR_SERVICE_ID') {
+            console.warn('EmailJS not configured - showing demo mode');
+            this.showMessage(
+                `Demo-Modus: E-Mail würde an ${this.recipientEmail} gesendet werden.\n\nBitte konfiguriere EmailJS für echten E-Mail-Versand.\n\nName: ${data.name}\nE-Mail: ${data.email}\nNachricht: ${data.message}`,
+                'info'
+            );
+            return true;
+        }
+
         try {
-            const response = await fetch('/api/contact', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data)
-            });
+            // Template parameters that will be sent to your email
+            const templateParams = {
+                to_email: this.recipientEmail,
+                from_name: data.name,
+                from_email: data.email,
+                message: data.message,
+                reply_to: data.email
+            };
 
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
+            // Send email using EmailJS
+            const response = await emailjs.send(
+                this.emailjsConfig.serviceId,
+                this.emailjsConfig.templateId,
+                templateParams,
+                this.emailjsConfig.publicKey
+            );
 
-            return await response.json();
+            console.log('Email sent successfully:', response);
+            return true;
+
         } catch (error) {
-            console.error('Error sending form data:', error);
-            this.showMessage('Es gab einen Fehler beim Senden der Nachricht. Bitte versuche es später erneut.', 'error');
+            console.error('Error sending email:', error);
+            this.showMessage(
+                'Es gab einen Fehler beim Senden der Nachricht.\n\nBitte sende eine E-Mail direkt an: andreas.runge1987@gmail.com',
+                'error'
+            );
+            return false;
         }
     }
 }

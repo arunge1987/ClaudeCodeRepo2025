@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/widgets.css">
+    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/legal.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -35,9 +37,17 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">Über mich</a></li>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Erfahrung</a></li>
                 <li><a href="#projects">Projekte</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="account.html" class="account-link">👤 Mein Konto</a></li>
                 <li><a href="#contact">Kontakt</a></li>
                 <li><button class="theme-toggle" aria-label="Theme umschalten"></button></li>
+                <li>
+                    <button class="cart-button" aria-label="Warenkorb">
+                        🛒 <span class="cart-count">0</span>
+                    </button>
+                </li>
             </ul>
         </div>
     </nav>
@@ -57,7 +67,7 @@
         <div class="container">
             <h2>Über mich</h2>
             <div class="about-content">
-                <div class="about-image">👨‍💻</div>
+                <div class="about-image"></div>
                 <div class="about-text">
                     <p>
                         Ich bin ein erfahrener Embedded Software Engineer mit umfassender Expertise
@@ -134,13 +144,91 @@
         </div>
     </section>
 
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Berufserfahrung</h2>
+            <div class="experience-timeline">
+                <!-- Current Position -->
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <h3 class="experience-title">Embedded Software Engineer</h3>
+                            <div class="experience-company">WAGO Corporation</div>
+                        </div>
+                        <span class="experience-period">Aktuell</span>
+                    </div>
+                    <div class="experience-location">📍 Minden, Nordrhein-Westfalen</div>
+                    <div class="experience-description">
+                        <p>Entwicklung und Optimierung von Embedded-Systemen für industrielle Automatisierungslösungen.</p>
+                        <ul>
+                            <li>Firmware-Entwicklung für Mikrocontroller-basierte Systeme</li>
+                            <li>Implementierung von Kommunikationsprotokollen (CAN, Modbus, Industrial Ethernet)</li>
+                            <li>Echtzeit-Programmierung mit RTOS</li>
+                            <li>Hardware-nahe Softwareentwicklung in C/C++</li>
+                        </ul>
+                    </div>
+                    <div class="experience-technologies">
+                        <span class="tag">C/C++</span>
+                        <span class="tag">STM32</span>
+                        <span class="tag">FreeRTOS</span>
+                        <span class="tag">CAN</span>
+                        <span class="tag">Modbus</span>
+                        <span class="tag">JTAG/GDB</span>
+                    </div>
+                </div>
+
+                <!-- Previous Position -->
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <h3 class="experience-title">Embedded Systems Developer</h3>
+                            <div class="experience-company">Tech-Unternehmen</div>
+                        </div>
+                        <span class="experience-period">Vorherige Position</span>
+                    </div>
+                    <div class="experience-location">📍 Laatzen, Niedersachsen</div>
+                    <div class="experience-description">
+                        <p>Entwicklung von IoT-Lösungen und eingebetteten Systemen mit Fokus auf Energieeffizienz.</p>
+                        <ul>
+                            <li>Entwicklung von Low-Power Mikrocontroller-Anwendungen</li>
+                            <li>Integration von Sensor-Netzwerken</li>
+                            <li>Optimierung von Energieverbrauch in Battery-betriebenen Systemen</li>
+                        </ul>
+                    </div>
+                    <div class="experience-technologies">
+                        <span class="tag">ARM Cortex-M</span>
+                        <span class="tag">ESP32</span>
+                        <span class="tag">MQTT</span>
+                        <span class="tag">I2C/SPI</span>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <h3 class="experience-title">Studium</h3>
+                            <div class="experience-company">Hochschule Hannover</div>
+                        </div>
+                        <span class="experience-period">2010 - 2015</span>
+                    </div>
+                    <div class="experience-location">📍 Hannover, Niedersachsen</div>
+                    <div class="experience-description">
+                        <p>Technische Ausbildung mit Schwerpunkt auf eingebettete Systeme und Automatisierung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Projects Section -->
     <section id="projects">
         <div class="container">
             <h2>Meine Projekte</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <div class="project-image">🏭</div>
+                    <div class="project-image"></div>
                     <div class="project-info">
                         <h3>Industrielle IoT-Sensorplattform</h3>
                         <p>
@@ -156,7 +244,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-image">🚗</div>
+                    <div class="project-image"></div>
                     <div class="project-info">
                         <h3>Automotive ECU Firmware</h3>
                         <p>
@@ -172,7 +260,7 @@
                     </div>
                 </div>
                 <div class="project-card">
-                    <div class="project-image">⚡</div>
+                    <div class="project-image"></div>
                     <div class="project-info">
                         <h3>Energiemanagement-Controller</h3>
                         <p>
@@ -213,15 +301,40 @@
         </div>
     </section>
 
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-header">
+                <h2>Warenkorb</h2>
+                <button class="close-cart" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Ihr Warenkorb ist leer</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Gesamt:</strong>
+                    <span id="cart-total">€0,00</span>
+                </div>
+                <button class="btn btn-checkout">Zur Kasse</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2024 Andreas. Alle Rechte vorbehalten.</p>
+            <p>&copy; 2024 Andreas Runge. Alle Rechte vorbehalten.</p>
+            <div class="footer-links">
+                <a href="impressum.html">Impressum</a>
+                <span class="separator">|</span>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
             <div class="social-links">
-                <a href="#" aria-label="E-Mail">📧</a>
-                <a href="#" aria-label="LinkedIn">💼</a>
-                <a href="#" aria-label="GitHub">🐙</a>
-                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="mailto:andreas.runge1987@gmail.com" aria-label="E-Mail" title="E-Mail senden">📧</a>
+                <a href="https://www.linkedin.com/in/andreas-runge-96696b20b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn-Profil">💼</a>
+                <a href="https://github.com/arunge1987" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub-Profil">🐙</a>
+                <a href="https://xing.com" target="_blank" rel="noopener noreferrer" aria-label="Xing" title="Xing-Profil">🔗</a>
             </div>
         </div>
     </footer>
@@ -230,11 +343,16 @@
     <div class="scroll-top" aria-label="Nach oben scrollen">↑</div>
 
     <!-- JavaScript -->
+    <!-- EmailJS SDK for contact form -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
     <script src="js/theme-switcher.js"></script>
     <script src="js/navigation.js"></script>
     <script src="js/form-handler.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/weather-widget.js"></script>
     <script src="js/stock-widget.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
 </body>
 </html>
